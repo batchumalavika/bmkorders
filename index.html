@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BMK Organics – Order Now</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',sans-serif;background:#f6fff9;color:#333}
+header{background:linear-gradient(120deg,#2f6f4e,#7bcf9c);color:#fff;text-align:center;padding:25px}
+nav{position:sticky;top:0;background:#1f4f37;z-index:1000}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 15px}
+.hamburger{font-size:26px;cursor:pointer;display:none;color:#fff;}
+.nav-links a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px}
+.cart-icon {
+  position: absolute;
+  top: 10px;
+  right: 30px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #fff;
+}
+#cartCount{position:absolute;top:-6px;right:-10px;background:#ff3b3b;color:#fff;font-size:11px;font-weight:bold;padding:2px 6px;border-radius:50%}
+
+@media(max-width:768px){
+.hamburger{display:block}
+.nav-links{display:none;flex-direction:column;background:#1f4f37}
+.nav-links.open{display:flex}
+}
+
+section{max-width:700px;margin:auto;padding:40px 15px}
+h2{text-align:center;color:#2f6f4e}
+.card{background:#fff;padding:25px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+select,textarea,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;font-size:14px}
+button{background:#2f6f4e;color:#fff;border:none;font-weight:600;cursor:pointer}
+button:hover{opacity:.9}
+
+ul{list-style:none;padding:0}
+li{background:#f0f9f2;margin:8px 0;padding:10px;border-radius:10px;display:flex;justify-content:space-between}
+.remove{
+  background:#dc3545;
+  color:#fff;
+  border:none;
+  border-radius:3px;
+  padding:0;
+  font-size:10px;
+  line-height:1;
+  width:30px;
+  height:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:16px 18px;border-radius:50%;font-size:22px;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+
+@keyframes badgePop{0%{transform:scale(1)}30%{transform:scale(1.4)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+.cart-badge-animate{animation:badgePop .35s ease}
+
+.footer{
+  background:#1f4f37;
+  color:#fff;
+  text-align:center;
+  padding:20px 10px;
+  font-size:13px;
+}
+
+.footer p{
+  margin:6px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>BMK Organics</h1>
+<p>Order Directly on WhatsApp</p>
+<p style="max-width:700px;margin:auto;font-size:14px;line-height:1.6">
+BMK Organics was born in my home, from a desire to care naturally. Today, every small batch at BMK Organics is created with love for your unique skin and hair needs. From my home to yours, thank you for us. - <strong>Batchu Kavitha</strong>.</p>
+
+</header>
+
+<nav>
+<div class="nav-inner">
+<span class="hamburger" id="hamburger">☰</span>
+<div class="nav-links" id="navLinks">
+<a href="#order">Order</a>
+<a href="#contact">Contact</a>
+</div>
+<span class="cart-icon" id="cartIcon">🛒<span id="cartCount">0</span></span>
+</div>
+</nav>
+
+<section id="order">
+<h2>Place Your Order</h2>
+<div class="card">
+<select id="product"><option value="">Select Category</option>
+          <option value="Soaps">Soaps</option>
+          <option value="Hair Shampoo">Hair Shampoo</option>
+          <option value="Hair Conditioner">Hair Conditioner</option>
+          <option value="Hair Treatment">Hair Treatment</option>
+          <option value="Baby Products">Baby Products</option>
+          <option value="Serums">Serums</option>
+          <option value="Moisturisers">Moisturisers</option>
+          <option value="Add-Ons">Add-Ons</option></select>
+<select id="skin" style="display:none"><option value="">Select Skin Type</option><option>Oily Skin</option><option>Dry Skin</option><option>Normal Skin</option><option>Combination Skin</option><option>Sensitive Skin</option><option>Kids</option></select>
+<select id="item"><option value="">Select Item</option></select>
+<div id="price"></div>
+<select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>Bulk</option></select>
+<textarea id="notes" placeholder="Notes"></textarea>
+<button id="add">+ Add Item</button>
+<hr>
+<ul id="cart"></ul>
+<h3>Total: ₹<span id="total">0</span></h3>
+<button id="send">Send on WhatsApp</button>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<div class="highlight" style="text-align:center">
+<strong>Batchu Kavitha</strong><br>
+SBI Colony, Nandyal<br>
+📞 7842133309
+</div>
+</section>
+
+<a class="whatsapp-float" href="https://wa.me/917842133309" target="_blank">💬</a>
+
+<footer class="footer">
+  <p>© 2025 <strong>BMK Organics</strong>. All rights reserved.</p>
+  <p>Handmade • Natural • Chemical-Free</p>
+</footer>
+
+<script>
+  // CATEGORY LISTS
+  const soapItemsBySkin = {
+    'Oily Skin': ['Papaya – Pigmentation and Scars','Multani Mitti – Reduces Acne','Saffron – Brightens Skin','Tomato – Tighten Pores','Orange Peel – Oil Control','Carrot – Colour Improvement','Vitamin C – Removes dead skin cells','Manjista – Reduces Melasma','Ubtan – Natural Glow','Beetroot – Reduces Allergies','Red Toor Dal – Radiant Complexion','Neem – Reduces Dermatitis','Lemon Peel – Skin Exfoliation'],
+    'Combination Skin': ['Tomato Soap – reduces oiliness','Multani Mitti Soap – rejuvenates skin','Saffron Soap – brightens skin','Lemon Peel Soap – clears hyperpigmentation','Orange Peel Soap – colour improvement','Carrot Soap – reduces allergies','Vitamin C Soap – dark circles','Manjista Soap – reduces melasma','Ubtan Soap – improves skin tone','Beetroot Soap – glowing skin','Neem Soap – reduces acne'],
+    'Dry Skin': ['Potato Soap – Hyper Pigmentation','Banana Soap (Kids) – Moisturising','Aloe Vera Soap – Boosts Collagen','Manjista Soap – Reduces Melasma','Oats Soap – Skin Cleanser','Ubtan Soap – Reduces Pigmentation','Coconut Milk Soap – Wrinkles/Fine lines'],
+    'Sensitive Skin': ['Sunni Pindi Soap – Tightens Skin','Cucumber Soap – Nourishes','Watermelon Soap – Hydration','Cerelac Soap (Kids) – Antiseptic','Apple Soap (Kids) – Brightens','Sandal Wood Soap – Improves Colour','Aloe Vera Soap – Acne/Infections','Manjista Soap – Reduces Acne','Ubtan Soap – Cleanses','Beetroot Soap – Cools Skin','Coconut Milk Soap – Collagen'],
+    'Normal Skin': ['Coffee Soap – Dtan','Almond Soap – Enhances tone','Pineapple Soap – Anti ageing','Watermelon Soap – Youthful','Java Plum Soap – Anti ageing','Red Wine Soap – Anti ageing','Manjista Soap – Complexion','Multani Mitti Soap – Complexion','Ubtan Soap – Dark Spots'],
+    'Kids': ['Banana (Kids) – moisturising', 'Apple (Kids) – gentle cleansing', 'Cerelac (Kids) – mild care']
+  };
+
+  const otherItems = {
+    'Hair Shampoo': ['Herbal Shampoo - 500ml','Aloevera Shampoo - 500ml','Hibiscus Shampoo - 500ml','Neem and Tulsi Shampoo - 500ml','Onion Shampoo - 500ml','Soap Nuts Shampoo - 500ml','Rosemary Shampoo - 500ml','Amla Shampoo - 500ml','Bhringraj Shampoo - 500ml','Flax Seeds Shampoo - 500ml'],
+    'Hair Conditioner': ['Apricot Conditioner - 200ml', 'Coconut Milk Conditioner - 200ml', 'Argan Hair Fall Control Conditioner - 200ml', 'Onion Conditioner - 200ml'],
+    'Hair Treatment': ['Lice and Dandruff Pack - 500gms', 'Hair Growth Spray and Oil - 100ml', 'Hair Dye Powder - 50gms'],
+    'Baby Products': ['Baby Soap', 'Baby Moisturiser', 'Baby Bath Powder', 'Baby Powder', 'Baby Shower Oil'],
+    'Serums': ['Acne Serum – acne control - 30ml','Dry Skin Serum – deep hydration - 30ml','Stretch Marks Serum - 30ml','Oily and Combination Skin Serum - 30ml','All Skin Repair Serum - 30ml'],
+    'Moisturisers': ['Vitamin C + E Moisturiser - 100gms','Aloe Vera Moisturiser - 100gms','Coconut Milk Moisturiser - 100gms','Cucumber Moisturiser - 100gms','Beetroot Moisturiser - 100gms','Saffron Moisturiser - 100gms','Rice Starch Moisturiser - 100gms'],
+    'Add-Ons': ['Bridal Face Pack Powder - 100gms','Dark Circles Eye Cream - 50gms','Waxing Powder - 100gms','Tooth Powder - 100gms','Lipsticks','Lipbalms','Unwanted Hair Removal Soap','Skin Whitening Soap']
+  };
+
+  // INDIVIDUAL PRICES – COMPLETE LIST
+const prices = {
+
+  // 🧼 SOAPS – OILY SKIN
+  'Papaya – Pigmentation and Scars': 130,
+  'Multani Mitti – Reduces Acne': 130,
+  'Saffron – Brightens Skin': 175,
+  'Tomato – Tighten Pores': 100,
+  'Orange Peel – Oil Control': 125,
+  'Carrot – Colour Improvement': 110,
+  'Vitamin C – Removes dead skin cells': 120,
+  'Manjista – Reduces Melasma': 150,
+  'Ubtan – Natural Glow': 140,
+  'Beetroot – Reduces Allergies': 100,
+  'Red Toor Dal – Radiant Complexion': 130,
+  'Neem – Reduces Dermatitis': 100,
+  'Lemon Peel – Skin Exfoliation': 110,
+
+  // 🧼 SOAPS – COMBINATION SKIN
+  'Tomato Soap – reduces oiliness': 100,
+  'Multani Mitti Soap – rejuvenates skin': 130,
+  'Saffron Soap – brightens skin': 175,
+  'Lemon Peel Soap – clears hyperpigmentation': 110,
+  'Orange Peel Soap – colour improvement': 125,
+  'Carrot Soap – reduces allergies': 110,
+  'Vitamin C Soap – dark circles': 120,
+  'Manjista Soap – reduces melasma': 150,
+  'Ubtan Soap – improves skin tone': 140,
+  'Beetroot Soap – glowing skin': 100,
+  'Neem Soap – reduces acne': 100,
+
+  // 🧼 SOAPS – DRY SKIN
+  'Potato Soap – Hyper Pigmentation': 100,
+  'Banana Soap (Kids) – Moisturising': 125,
+  'Aloe Vera Soap – Boosts Collagen': 130,
+  'Manjista Soap – Reduces Melasma': 150,
+  'Oats Soap – Skin Cleanser': 130,
+  'Ubtan Soap – Reduces Pigmentation': 140,
+  'Coconut Milk Soap – Wrinkles/Fine lines': 130,
+
+  // 🧼 SOAPS – SENSITIVE SKIN
+  'Sunni Pindi Soap – Tightens Skin': 130,
+  'Cucumber Soap – Nourishes': 100,
+  'Watermelon Soap – Hydration': 130,
+  'Cerelac Soap (Kids) – Antiseptic': 130,
+  'Apple Soap (Kids) – Brightens': 130,
+  'Sandal Wood Soap – Improves Colour': 150,
+  'Aloe Vera Soap – Acne/Infections': 130,
+  'Manjista Soap – Reduces Acne': 150,
+  'Ubtan Soap – Cleanses': 140,
+  'Beetroot Soap – Cools Skin': 100,
+  'Coconut Milk Soap – Collagen': 130,
+
+  // 🧼 SOAPS – NORMAL SKIN
+  'Coffee Soap – Dtan': 130,
+  'Almond Soap – Enhances tone': 175,
+  'Pineapple Soap – Anti ageing': 140,
+  'Watermelon Soap – Youthful': 130,
+  'Java Plum Soap – Anti ageing': 150,
+  'Red Wine Soap – Anti ageing': 150,
+  'Manjista Soap – Complexion': 150,
+  'Multani Mitti Soap – Complexion': 130,
+  'Ubtan Soap – Dark Spots': 140,
+
+  // 👶 KIDS SOAPS
+  'Banana (Kids) – moisturising': 125,
+  'Apple (Kids) – gentle cleansing': 130,
+  'Cerelac (Kids) – mild care': 130,
+
+  // 💇 HAIR SHAMPOOS
+  'Herbal Shampoo - 500ml': 700,
+  'Aloevera Shampoo - 500ml': 750,
+  'Hibiscus Shampoo - 500ml': 700,
+  'Neem and Tulsi Shampoo - 500ml': 750,
+  'Onion Shampoo - 500ml': 750,
+  'Soap Nuts Shampoo - 500ml': 700,
+  'Rosemary Shampoo - 500ml': 750,
+  'Amla Shampoo - 500ml': 700,
+  'Bhringraj Shampoo - 500ml': 800,
+  'Flax Seeds Shampoo - 500ml': 800,
+
+  // 💇 CONDITIONERS
+  'Apricot Conditioner - 200ml': 400,
+  'Coconut Milk Conditioner - 200ml': 400,
+  'Argan Hair Fall Control Conditioner - 200ml': 350,
+  'Onion Conditioner - 200ml': 300,
+
+  // 💇 TREATMENTS
+  'Lice and Dandruff Pack - 500gms': 300,
+  'Hair Growth Spray and Oil - 100ml': 150,
+  'Hair Dye Powder - 50gms': 100,
+
+  // 👶 BABY PRODUCTS
+  'Baby Soap': 120,
+  'Baby Moisturiser': 180,
+  'Baby Bath Powder': 150,
+  'Baby Powder': 140,
+  'Baby Shower Oil': 200,
+
+  // 💧 SERUMS
+  'Acne Serum – acne control - 30ml': 300,
+  'Dry Skin Serum – deep hydration - 30ml': 300,
+  'Stretch Marks Serum - 30ml': 300,
+  'Oily and Combination Skin Serum - 30ml': 300,
+  'All Skin Repair Serum - 30ml': 300,
+
+  // 🧴 MOISTURISERS
+  'Vitamin C + E Moisturiser - 100gms': 200,
+  'Aloe Vera Moisturiser - 100gms': 200,
+  'Coconut Milk Moisturiser - 100gms': 225,
+  'Cucumber Moisturiser - 100gms': 175,
+  'Beetroot Moisturiser - 100gms': 175,
+  'Saffron Moisturiser - 100gms': 250,
+  'Rice Starch Moisturiser - 100gms': 225,
+
+  // ➕ ADD-ONS
+  'Bridal Face Pack Powder - 100gms': 150,
+  'Dark Circles Eye Cream - 50gms': 125,
+  'Waxing Powder - 100gms': 130,
+  'Tooth Powder - 100gms': 100,
+  'Lipsticks': 100,
+  'Lipbalms': 100,
+  'Unwanted Hair Removal Soap': 130,
+  'Skin Whitening Soap': 140
+};
+
+
+const product=document.getElementById('product');
+const skin=document.getElementById('skin');
+const item=document.getElementById('item');
+const priceBox=document.getElementById('price');
+const qty=document.getElementById('qty');
+const cart=document.getElementById('cart');
+const totalSpan=document.getElementById('total');
+let orders=[],lastCartCount=0;
+
+product.onchange=()=>{
+  skin.style.display=product.value==='Soaps'?'block':'none';
+  item.innerHTML='<option value="">Select Item</option>';
+  if(product.value!=='Soaps'){(otherItems[product.value]||[]).forEach(i=>item.innerHTML+=`<option>${i}</option>`)}
+};
+
+skin.onchange=()=>{
+  item.innerHTML='<option value="">Select Item</option>';
+  (soapItemsBySkin[skin.value]||[]).forEach(i=>item.innerHTML+=`<option>${i}</option>`);
+};
+
+item.onchange=()=>priceBox.textContent=item.value?`₹${prices[item.value]||0} per unit`:'';
+
+document.getElementById('add').onclick=()=>{
+  if(!item.value)return alert('Select item');
+  const q=qty.value==='Bulk'?'Bulk':parseInt(qty.value);
+  const p=q==='Bulk'?0:(prices[item.value]||0)*q;
+  orders.push({item:item.value,qty:q,price:p});
+  render();
+};
+
+function render(){
+  cart.innerHTML='';let total=0;
+  orders.forEach((o,i)=>{total+=o.price;cart.innerHTML+=`<li>${o.item} x${o.qty} – ₹${o.price}<button class="remove" onclick="removeItem(${i})">✕</button></li>`});
+  totalSpan.textContent=total;updateBadge();
+}
+
+window.removeItem=i=>{orders.splice(i,1);render()};
+
+function updateBadge(){
+  const badge=document.getElementById('cartCount');
+  const count=orders.reduce((s,o)=>s+(o.qty==='Bulk'?1:o.qty),0);
+  badge.style.display=count?'inline-block':'none';
+  badge.textContent=count;
+  if(count>lastCartCount){badge.classList.remove('cart-badge-animate');void badge.offsetWidth;badge.classList.add('cart-badge-animate')}
+  lastCartCount=count;
+}
+
+updateBadge();
+
+document.getElementById('send').onclick=()=>{
+  if(!orders.length)return alert('Add items');
+  let msg='*BMK Organics New Order*%0A';
+  orders.forEach(o=>msg+=`${o.item} x${o.qty} – ₹${o.price}%0A`);
+  msg+=`*Total: ₹${totalSpan.textContent}*`;
+  window.open(`https://wa.me/917842133309?text=${msg}`,'_blank');
+};
+
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('navLinks');
+hamburger.onclick=()=>navLinks.classList.toggle('open');
+
+document.getElementById('cartIcon').onclick=()=>document.getElementById('order').scrollIntoView({behavior:'smooth'});
+</script>
+</body>
+</html>
